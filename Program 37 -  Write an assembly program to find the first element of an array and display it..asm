@@ -1,0 +1,23 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+    ARR DB 5, 8, 3, 6, 9
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+
+    MOV SI, 0
+    MOV DL, ARR[SI]
+
+    ADD DL, 30H
+    MOV AH, 02H
+    INT 21H
+
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+END MAIN
